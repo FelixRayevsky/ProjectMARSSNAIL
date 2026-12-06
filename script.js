@@ -28,6 +28,7 @@ function setScreen(screenName) {
     upgradeTreeView.hidden = screenName !== "upgrades";
     terraformingView.hidden = screenName !== "terraforming";
     earnButton.hidden = screenName === "upgrades" || screenName === "terraforming";
+    sceneCaption.hidden = screenName === "upgrades" || screenName === "terraforming";
     sceneCaption.textContent = sceneCopy[screenName];
 }
 
@@ -555,4 +556,5 @@ setInterval(() => {
     oxygenCount.textContent = oxygen.toFixed(1);
     updateProjectButton();
 }, 1000);
+
 
