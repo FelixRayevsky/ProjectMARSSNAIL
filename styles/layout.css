@@ -130,6 +130,8 @@ body {
 }
 
 .scene-caption {
+    margin: 0;
+    font-weight: normal;
     position: absolute;
     top: 20px;
     left: 22px;
@@ -640,7 +642,9 @@ body {
     .shop-card .buy-button { min-height: 48px; }
     .shop-card.has-count .buy-button,
     .shop-card:not(.has-count) .buy-button { min-height: 58px; }
-    .scene-caption { top: 12px; left: 12px; font-size: 12px; }
+    .scene-caption {
+    margin: 0;
+    font-weight: normal; top: 12px; left: 12px; font-size: 12px; }
     .upgrade-tree-view { padding: 12px 8px; }
     .tree-node { width: 32px; height: 32px; border-width: 2px; }
 }
@@ -721,5 +725,6 @@ body {
         width: min(320px, 78%);
     }
 }
+
 
 
