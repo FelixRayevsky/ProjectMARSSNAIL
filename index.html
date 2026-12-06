@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mars Snails</title>
+
+    <link rel="stylesheet" href="./style.css?v=split-20261206">
+    <script src="./js/tree.js?v=split-20261206" defer></script>
+    <script src="./script.js?v=split-20261206" defer></script>
+</head>
+<body>
+
+    <!-- Основной контейнер игры -->
+    <div class="game-container">
+
+        <!-- Верхняя панель -->
+        <header class="header">
+            <button class="profile-button" id="settingsButton" type="button" aria-label="Настройки" title="Настройки"><img src="assets/assetUIUpdate/ButtonSettings.png" alt=""></button>
+
+            <div class="resources" aria-label="Ресурсы колонии">
+                <div class="resource money-resource">
+                    <img src="assets/assetUIUpdate/UEBaksy.png" alt="UE">
+                    <div class="resource-values">
+                        <strong id="moneyUECount">0</strong>
+                        <span><b id="moneyUERate">0</b> / сек</span>
+                    </div>
+                </div>
+                <div class="resource extra-resource" id="waterResource" hidden>
+                    <img class="resource-icon" src="assets/assetUIUpdate/Water.png" alt="Вода">
+                    <div class="resource-values"><strong id="waterCount">0</strong><span><b id="waterRate">0</b> воды / сек</span></div>
+                </div>
+                <div class="resource extra-resource" id="oxygenResource" hidden>
+                    <img class="resource-icon" src="assets/assetUIUpdate/Oxygen.png" alt="Кислород">
+                    <div class="resource-values"><strong id="oxygenCount">0</strong><span><b id="oxygenRate">0</b> кислорода / сек</span></div>
+                </div>
+            </div>
+            <span class="colony-label"><img src="assets/assetUIUpdate/LogoText.png" alt="Mars Snails · Колония"></span>
+        </header>
+
+
+        <!-- Основная игровая область -->
+        <main class="main-content">
+
+            <!-- Левая часть: игровое поле -->
+            <section class="game-area">
+                <div class="scene-caption" id="sceneCaption">Кликни по улитке, чтобы заработать</div>
+                <button class="snail-button" id="earnButton" aria-label="Заработать, нажав на улитку">
+                    <img src="assets/assetUIUpdate/ButtonMainSnail.png" alt="Главная улитка">
+                </button>
+                <section class="stage-view upgrade-tree-view" id="upgradeTreeView" aria-label="Дерево улучшений" hidden>
+                    <h1>Дерево развития</h1>
+                    <p>Выбери направление развития колонии</p>
+                    <div class="tree-scroll" aria-label="Прокручиваемая схема улучшений">
+                        <div class="tree-canvas">
+                            <svg class="tree-connections" id="treeConnections" viewBox="0 0 100 1680" preserveAspectRatio="none" aria-hidden="true"></svg>
+                            <div class="tree-node-layer" id="treeNodeLayer"></div>
+                        </div>
+                    </div>
+                </section>
+                <section class="stage-view terraforming-view" id="terraformingView" aria-label="Марс из космоса" hidden>
+                    <h1>Терраформирование</h1>
+                    <img class="mars-illustration" src="assets/assetUIUpdate/MaisImage.png" alt="Марс из космоса">
+                    <p>Марс ждёт, когда колония изменит его</p>
+                </section>
+            </section>
+
+
+            <!-- Правая часть: магазин -->
+            <aside class="shop">
+
+                <!-- Вкладки магазина -->
+                <nav class="shop-navigation" aria-label="Разделы колонии">
+                    <button class="shop-tab active" data-tab="snails" type="button" aria-label="Покупка улиток" title="Улитки"><img src="assets/assetUIUpdate/ButtonSnails.png" alt=""></button>
+                    <button class="shop-tab" data-tab="buildings" type="button" aria-label="Покупка зданий" title="Постройки"><img src="assets/assetUIUpdate/ButtonBuildings.png" alt=""></button>
+                    <button class="shop-tab" data-tab="upgrades" type="button" aria-label="Улучшения" title="Улучшения"><img src="assets/assetUIUpdate/ButtonTech.png" alt=""></button>
+                    <button class="shop-tab" data-tab="terraforming" type="button" aria-label="Терраформирование" title="Терраформирование"><img src="assets/assetUIUpdate/ButtonMegaproject.png" alt=""></button>
+                </nav>
+
+
+                <!-- Содержимое магазина -->
+
+                <div class="shop-content">
+
+                    <section class="shop-panel" id="terraforming">
+                        <h2>Мегапроекты Марса</h2>
+                        <p class="panel-intro">Крупные проекты, которые изменят планету.</p>
+                        <div class="shop-list">
+                            <article class="shop-card project-card" data-project-id="pyrolysis" data-water-cost="10" data-oxygen-cost="5" data-reward="25" hidden><div class="card-image-placeholder">◉</div><div class="card-info"><h3>Заводы пиролиза</h3><p>Переработать марсианские материалы для колонии.</p><span class="card-price">10 воды + 5 кислорода</span><span class="project-progress">Выполнено: 0 / 1</span><span class="project-reward">Награда: +25 UE</span></div><div class="buy-section"><button class="buy-button" type="button">Запустить</button></div></article>
+                            <article class="shop-card project-card" hidden><div class="card-image-placeholder">◉</div><div class="card-info"><h3>Первый купол</h3><p>Подготовить защищённую зону для колонии.</p><span class="card-price">Откроется позже</span></div><div class="buy-section"><button class="buy-button" type="button" disabled>Закрыто</button></div></article>
+                            <article class="shop-card project-card" hidden><div class="card-image-placeholder">✦</div><div class="card-info"><h3>Атмосферный завод</h3><p>Начать менять атмосферу Марса.</p><span class="card-price">Откроется позже</span></div><div class="buy-section"><button class="buy-button" type="button" disabled>Закрыто</button></div></article>
+                        </div>
+                    </section>
+                    
+                    <section class="shop-panel active" id="snails">
+                        <h2>Космические улитки</h2>
+                        <p class="panel-intro">Открывай виды улиток и развивай колонию.</p>
+
+                        <div class="shop-list" id="snailsList">
+
+                            <article class="shop-card">
+                                <img src="assets/assetSnail/snailCommon.png" alt="Обычная улитка">
+                                <div class="card-info">
+                                    <h3>Обычная улитка</h3>
+                                    <p>Самая простая жительница Марса.</p>
+                                    <span class="card-income">Доход: +0.5 moneyUE/сек</span>
+                                    <span class="card-price">5 moneyUE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                            <article class="shop-card">
+                                <img src="assets/assetSnail/snailWorker.png" alt="Улитка-рабочий">
+                                <div class="card-info">
+                                    <h3>Улитка-рабочий</h3>
+                                    <p>Помогает добывать moneyUE.</p>
+                                    <span class="card-income">Доход: +1 moneyUE/сек</span>
+                                    <span class="card-price">10 moneyUE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                            <article class="shop-card">
+                                <img src="assets/assetSnail/snailClerk.png" alt="Улитка-клерк">
+                                <div class="card-info">
+                                    <h3>Улитка-клерк</h3>
+                                    <p>Следит за космической бухгалтерией.</p>
+                                    <span class="card-income">Доход: +2.5 moneyUE/сек</span>
+                                    <span class="card-price">50 moneyUE</span>
+                                </div>
+                                                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                            <article class="shop-card">
+                                <img src="assets/assetSnail/snailScientist.png" alt="Улитка-учёный">
+                                <div class="card-info">
+                                    <h3>Улитка-учёный</h3>
+                                    <p>Изучает марсианскую жизнь.</p>
+                                    <span class="card-income">Доход: +5 moneyUE/сек</span>
+                                    <span class="card-price">100 moneyUE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                            <article class="shop-card">
+                                <img src="assets/assetSnail/snailPolice.png" alt="Улитка-полицейский">
+                                <div class="card-info">
+                                    <h3>Улитка-полицейский</h3>
+                                    <p>Поддерживает порядок в колонии.</p>
+                                    <span class="card-income">Доход: +8 moneyUE/сек</span>
+                                    <span class="card-price">200 moneyUE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+                            
+                            <article class="shop-card">
+                                <img src="assets/assetSnail/snailHomeless.png" alt="Улитка-бездомная">
+                                <div class="card-info">
+                                    <h3>Улитка-бездомная</h3>
+                                    <span class="card-income">Доход: +5 moneyUE/сек</span>
+                                    <p>Ищет место, которое сможет назвать домом.</p>
+                                    <span class="card-price">75 moneyUE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                            <article class="shop-card">
+                                <img src="assets/assetSnail/snailStrange.png" alt="Странная улитка">
+                                <div class="card-info">
+                                    <h3>Странная улитка</h3>
+                                    <p>О её происхождении никто ничего не знает.</p>
+                                    <span class="card-income">Доход: +12 moneyUE/сек</span>
+                                    <span class="card-price">300 moneyUE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                            <article class="shop-card">
+                                <img src="assets/assetSnail/snailTough.png" alt="Крепкая улитка">
+                                <div class="card-info">
+                                    <h3>Крепкая улитка</h3>
+                                    <p>Выносливая и готовая к любым испытаниям.</p>
+                                    <span class="card-income">Доход: +15 moneyUE/сек</span>
+                                    <span class="card-price">400 moneyUE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                            <article class="shop-card">
+                                <img src="assets/assetSnail/snailWoman.png" alt="Улитка">
+                                <div class="card-info">
+                                    <h3>Улитка-леди</h3>
+                                    <p>Элегантная жительница марсианской колонии.</p>
+                                    <span class="card-income">Доход: +20 moneyUE/сек</span>
+                                    <span class="card-price">600 moneyUE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                            <article class="shop-card">
+                                <img src="assets/assetSnail/snailKing.png" alt="Королевская улитка">
+                                <div class="card-info">
+                                    <h3>Королевская улитка</h3>
+                                    <p>Настоящая особа космического масштаба.</p>
+                                    <span class="card-income">Доход: +30 moneyUE/сек</span>
+                                    <span class="card-price">500 moneyUE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                        </div>
+                    </section>
+
+
+                    
+                    <section class="shop-panel" id="upgrades">
+                        <h2>Улучшения</h2>
+                        <p class="panel-intro">Изучай улучшения, чтобы усиливать колонию и открывать новое.</p>
+
+                        <div class="shop-list" id="upgradesList">
+                            <article class="shop-card upgrade-card" data-node-id="1" data-node-type="upgrade">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info"><h3>Изначальное</h3><p>Начало положено; Пески Марса под нашей одной ногой!</p><p class="upgrade-effect">Эффективность клика +1</p><span class="card-price">1 UE</span></div>
+                                <div class="buy-section"><button class="buy-button" type="button" disabled>Купить</button></div>
+                            </article>
+                            <article class="shop-card upgrade-card" data-node-id="2" data-node-type="opening">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info"><h3>Первые колонисты</h3><p>На планету прибывают её первые обитатели.</p><p class="upgrade-effect">Открывает улитку: Обычная улитка</p><span class="card-price">3 UE</span></div>
+                                <div class="buy-section"><button class="buy-button" type="button" disabled>Купить</button></div>
+                            </article>
+                            <article class="shop-card upgrade-card" data-node-id="3" data-node-type="upgrade">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info"><h3>Больше стараний</h3><p>В колонии ввели круглосуточную смену.</p><p class="upgrade-effect">Эффективность обычной улитки ×5</p><span class="card-price">5 UE</span></div>
+                                <div class="buy-section"><button class="buy-button" type="button" disabled>Купить</button></div>
+                            </article>
+                            <article class="shop-card upgrade-card" data-node-id="4" data-node-type="upgrade">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info"><h3>Постройки с Земли, хоть какая-то помощь</h3><p>Постройки с Земли — хоть какая-то помощь.</p><p class="upgrade-effect">Эффективность клика +3</p><span class="card-price">10 UE</span></div>
+                                <div class="buy-section"><button class="buy-button" type="button" disabled>Купить</button></div>
+                            </article>
+                            <article class="shop-card upgrade-card" data-node-id="44" data-node-type="opening">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info"><h3>Трудовые будни</h3><p>Грузовые корабли доставляют партию на базу.</p><p class="upgrade-effect">Открывает улитку: Улитка-рабочий</p><span class="card-price">15 UE</span></div>
+                                <div class="buy-section"><button class="buy-button" type="button" disabled>Купить</button></div>
+                            </article>
+                            <article class="shop-card upgrade-card" data-node-id="5" data-node-type="opening">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info"><h3>Дизельпанк</h3><p>Сожжём, что не сгорело.</p><p class="upgrade-effect">Открывает мегапроект: Заводы пиролиза</p><span class="card-price">20 UE</span></div>
+                                <div class="buy-section"><button class="buy-button" type="button" disabled>Купить</button></div>
+                            </article>
+                            <article class="shop-card upgrade-card" data-node-id="24" data-node-type="upgrade">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info"><h3>Воздухонепроницаемый панцирь</h3><p>Да, улиточкам тоже нужно дышать.</p><p class="upgrade-effect">Эффективность всех улиток ×2</p><span class="card-price">10 UE</span></div>
+                                <div class="buy-section"><button class="buy-button" type="button" disabled>Купить</button></div>
+                            </article>
+                            <article class="shop-card upgrade-card" data-node-id="6" data-node-type="opening">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info"><h3>Рок энд стоун!</h3><p>Даже камни будут работать!</p><p class="upgrade-effect">Открывает постройку: Генератор кислорода</p><span class="card-price">25 UE</span></div>
+                                <div class="buy-section"><button class="buy-button" type="button" disabled>Купить</button></div>
+                            </article>
+                            <article class="shop-card upgrade-card" data-node-id="45" data-node-type="opening">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info"><h3>Под ключ</h3><p>Просторная, без ипотеки... Почти.</p><p class="upgrade-effect">Открывает постройку: Генератор воды</p><span class="card-price">12 UE</span></div>
+                                <div class="buy-section"><button class="buy-button" type="button" disabled>Купить</button></div>
+                            </article>
+                        </div>
+                        <details class="locked-upgrades">
+                            <summary>Закрытые узлы <span id="lockedUpgradeCount">0</span></summary>
+                            <div class="locked-upgrades-list" id="lockedUpgradesList"></div>
+                        </details>
+                        <details class="completed-upgrades">
+                            <summary>Прокаченные улучшения <span id="completedUpgradeCount">0</span></summary>
+                            <div class="completed-upgrades-list" id="completedUpgradesList"></div>
+                        </details>
+                    </section>
+
+
+                    
+                    <section class="shop-panel" id="buildings">
+                        <h2>Космические постройки</h2>
+                        <p class="panel-intro">Строй марсианскую колонию и увеличивай её производство.</p>
+
+                        <div class="shop-list" id="buildingsList">
+
+                            <article class="shop-card building-card">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info">
+                                    <h3>Генератор воды</h3>
+                                    <p>Собирает воду из марсианского грунта.</p><span class="card-income">Производство: +2 воды/сек</span><span class="card-total-income">Все генераторы: +0 воды/сек</span>
+                                    <span class="card-price">5 UE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                            <article class="shop-card building-card">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info">
+                                    <h3>Ферма улиток</h3>
+                                    <p>Место для разведения новых улиток.</p><span class="card-income">Доход: +0 UE/с</span><span class="card-total-income">Все постройки: +0 UE/с</span>
+                                    <span class="card-price">300 moneyUE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                            <article class="shop-card building-card">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info">
+                                    <h3>Исследовательская лаборатория</h3>
+                                    <p>Изучает особенности марсианской жизни.</p><span class="card-income">Доход: +0 UE/с</span><span class="card-total-income">Все постройки: +0 UE/с</span>
+                                    <span class="card-price">600 moneyUE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                            <article class="shop-card building-card">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info">
+                                    <h3>Генератор кислорода</h3>
+                                    <p>Вырабатывает кислород для марсианской колонии.</p><span class="card-income">Производство: +1 кислорода/сек</span><span class="card-total-income">Все генераторы: +0 кислорода/сек</span>
+                                    <span class="card-price">10 UE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                            <article class="shop-card building-card">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info">
+                                    <h3>Завод по переработке</h3>
+                                    <p>Перерабатывает материалы для колонии.</p><span class="card-income">Доход: +0 UE/с</span><span class="card-total-income">Все постройки: +0 UE/с</span>
+                                    <span class="card-price">1500 moneyUE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                            <article class="shop-card building-card">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info">
+                                    <h3>Энергетическая станция</h3>
+                                    <p>Обеспечивает постройки энергией.</p><span class="card-income">Доход: +0 UE/с</span><span class="card-total-income">Все постройки: +0 UE/с</span>
+                                    <span class="card-price">2200 moneyUE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                            <article class="shop-card building-card">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info">
+                                    <h3>Торговый центр</h3>
+                                    <p>Центр торговли марсианской колонии.</p><span class="card-income">Доход: +0 UE/с</span><span class="card-total-income">Все постройки: +0 UE/с</span>
+                                    <span class="card-price">3000 moneyUE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                            <article class="shop-card building-card">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info">
+                                    <h3>Космопорт</h3>
+                                    <p>Принимает космические корабли и гостей.</p><span class="card-income">Доход: +0 UE/с</span><span class="card-total-income">Все постройки: +0 UE/с</span>
+                                    <span class="card-price">4500 moneyUE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                            <article class="shop-card building-card">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info">
+                                    <h3>Научный комплекс</h3>
+                                    <p>Крупный центр научных исследований.</p><span class="card-income">Доход: +0 UE/с</span><span class="card-total-income">Все постройки: +0 UE/с</span>
+                                    <span class="card-price">6500 moneyUE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                            <article class="shop-card building-card">
+                                <div class="card-image-placeholder">?</div>
+                                <div class="card-info">
+                                    <h3>Марсианская база</h3>
+                                    <p>Главный центр управления колонией.</p><span class="card-income">Доход: +0 UE/с</span><span class="card-total-income">Все постройки: +0 UE/с</span>
+                                    <span class="card-price">10000 moneyUE</span>
+                                </div>
+                                <div class="buy-section">
+                                    <span class="snail-count">Количество: 0</span>
+                                    <button class="buy-button">Купить</button>
+                                </div>
+                            </article>
+
+                        </div>
+                    </section>
+
+                </div>
+
+
+            </aside>
+
+        </main>
+
+    </div>
+
+    <dialog class="settings-dialog" id="settingsDialog">
+        <form method="dialog"><button class="dialog-close" aria-label="Закрыть">×</button></form>
+        <h2>Настройки</h2>
+        <p>Mars Snails · ранняя версия</p>
+        <label><input id="reduceMotion" type="checkbox"> Уменьшить анимацию</label>
+    </dialog>
+
+</body>
+</html>
+
