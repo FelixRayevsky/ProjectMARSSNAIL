@@ -1,0 +1,725 @@
+/* Новая оболочка игровых экранов. Иллюстрации интерфейса можно будет
+   подставить позже, не меняя разметку и обработчики игры. */
+body {
+    background: #f4f0e9;
+    color: #29221c;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.game-container {
+    width: min(1600px, calc(100% - 32px));
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 8px;
+    overflow: hidden;
+}
+
+.header {
+    min-height: 82px;
+    gap: 18px;
+    padding: 8px 10px 16px;
+    margin-bottom: 0;
+    border-bottom: 2px solid #302820;
+}
+
+.profile-button {
+    width: 52px;
+    height: 52px;
+    border: 2px solid #29221c;
+    background: #fffdf9;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.resources {
+    flex: 1;
+    justify-content: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.money-resource {
+    min-width: 210px;
+    min-height: 58px;
+    justify-content: flex-start;
+    background-image: url("../assets/assetUI/money_frame.png");
+    padding: 8px 15px;
+}
+
+.money-resource img {
+    width: 36px;
+    height: 36px;
+}
+
+.extra-resource {
+    min-width: 138px;
+    min-height: 54px;
+    padding: 7px 10px;
+    border: 1px solid #8d7967;
+    background: #fffaf3;
+}
+
+.extra-resource[hidden] {
+    display: none !important;
+}
+
+.resource-icon {
+    min-width: 30px;
+    text-align: center;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.project-progress,
+.project-reward {
+    display: block;
+    margin-top: 5px;
+    color: #477b4d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.resource-values {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.resource-values strong {
+    font-size: 19px;
+}
+
+.resource-values span {
+    color: #6a5849;
+    font-size: 12px;
+}
+
+.colony-label {
+    color: #81503a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.main-content {
+    grid-template-columns: minmax(0, 1fr) minmax(390px, 480px);
+    gap: 18px;
+    height: calc(100vh - 98px);
+    height: calc(100dvh - 98px);
+    min-height: 0;
+    max-height: none;
+}
+
+.game-area {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    border: 2px solid #302820;
+    background-color: #fffdf9;
+    background-image: radial-gradient(#dfd5c7 0.7px, transparent .7px);
+    background-size: 18px 18px;
+}
+
+.scene-caption {
+    position: absolute;
+    top: 20px;
+    left: 22px;
+    color: #725943;
+    font-size: 14px;
+}
+
+.snail-button img {
+    width: clamp(240px, 32vw, 390px);
+}
+
+.snail-button[hidden] {
+    display: none !important;
+}
+
+.shop {
+    min-height: 0;
+    padding: 23px 20px 20px;
+    border: 2px solid #302820;
+    background-color: #fffdf9;
+    background-image: none;
+}
+
+.shop-navigation {
+    flex-shrink: 0;
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.shop-tab {
+    height: 46px;
+    border: 2px solid #302820;
+    background: #f8f2e9;
+    background-image: none !important;
+    font-size: 23px;
+}
+
+.shop-tab.active {
+    border-color: #a64e32;
+    background-color: #f2dfd2;
+    box-shadow: inset 0 -3px #a64e32;
+}
+
+.shop-tab:hover {
+    transform: translateY(-2px);
+}
+
+.shop-content,
+.shop-panel.active {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.shop-panel h2 {
+    flex-shrink: 0;
+    margin: 8px 0 12px;
+    font-size: 21px;
+}
+
+.panel-intro {
+    flex-shrink: 0;
+    margin: -5px 0 10px;
+    color: #725943;
+    font-size: 13px;
+}
+
+.shop-list {
+    max-height: none;
+    flex: 1;
+    min-height: 0;
+    gap: 11px;
+    padding: 3px 7px 8px 3px;
+    scrollbar-color: #b98569 #f3eadf;
+}
+
+.shop-card {
+    min-height: 112px;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr) 108px;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 3px;
+    border: 1px solid #bba997;
+    background-color: #fffaf3;
+    background-image: none !important;
+    box-shadow: 2px 3px 0 #e7ddd0;
+}
+
+.shop-card img,
+.card-image-placeholder {
+    width: 58px;
+    height: 58px;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    justify-self: center;
+}
+
+.shop-card .card-info {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
+.shop-card .buy-section {
+    display: contents;
+}
+
+.shop-card .snail-count {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: center;
+    align-self: end;
+    font-size: 13px;
+}
+
+.shop-card [id$="Level"] {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: center;
+    align-self: end;
+}
+
+.shop-card .buy-button {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: stretch;
+    align-self: center;
+    width: 100%;
+    min-height: 54px;
+    height: auto;
+    padding: 6px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    line-height: 1.15;
+    white-space: normal;
+}
+
+.shop-card:not(.has-count) .buy-button {
+    grid-row: 1 / span 2;
+    min-height: 66px;
+}
+
+.shop-card .upgrade-effect {
+    margin-top: 6px;
+    color: #477b4d;
+    font-weight: 700;
+}
+
+.completed-upgrades,
+.locked-upgrades {
+    flex: 0 0 auto;
+    max-height: 30%;
+    overflow: auto;
+    border-top: 1px solid #d5c6b5;
+    padding-top: 8px;
+}
+
+.completed-upgrades summary,
+.locked-upgrades summary {
+    color: #725943;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.completed-upgrades-list,
+.locked-upgrades-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 4px 3px;
+}
+
+.completed-upgrades-list .shop-card,
+.locked-upgrades-list .shop-card {
+    min-height: 92px;
+    opacity: .8;
+}
+
+.completed-upgrades-list .buy-button,
+.locked-upgrades-list .buy-button {
+    min-height: 48px;
+}
+
+.shop-card.has-count .buy-button {
+    grid-row: 1 / span 2;
+    min-height: 66px;
+}
+
+.shop-card .button-label {
+    font-size: 13px;
+}
+
+.shop-card .card-price {
+    display: block;
+    color: inherit;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.shop-card .buy-button:disabled {
+    border-color: #c9beb2;
+    background: #e7e0d8;
+    color: #8d8378;
+    opacity: 1;
+}
+
+.card-total-income {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.card-info h3 {
+    font-size: 15px;
+}
+
+.card-info p {
+    color: #64584d;
+}
+
+.buy-button {
+    width: 82px;
+    height: 38px;
+    border: 1px solid #87472f;
+    background: #c9774e;
+    background-image: none !important;
+    color: #fffdf9;
+    font-family: inherit;
+    font-weight: 700;
+}
+
+.buy-button:disabled {
+    border-color: #c9beb2;
+    background: #e7e0d8;
+    color: #8d8378;
+    opacity: 1;
+}
+
+.stage-view {
+    width: min(700px, 90%);
+    text-align: center;
+}
+
+.upgrade-tree-view {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 22px 14px;
+    text-align: center;
+}
+
+.upgrade-tree-view h1 {
+    flex: 0 0 auto;
+    margin: 0 0 4px;
+}
+
+.upgrade-tree-view > p {
+    flex: 0 0 auto;
+    margin: 0 0 10px;
+}
+
+.tree-scroll {
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 4px 8px;
+    scrollbar-color: #b98569 #f3eadf;
+}
+
+.tree-canvas {
+    position: relative;
+    width: 1200px;
+    height: 1680px;
+    margin: 0 auto;
+}
+
+.tree-node-layer {
+    position: absolute;
+    inset: 0;
+}
+
+.tree-connections {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.tree-connections path {
+    fill: none;
+    stroke: #8b796a;
+    stroke-width: .5;
+    vector-effect: non-scaling-stroke;
+}
+
+.tree-node {
+    position: absolute;
+    z-index: 1;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 3px solid #29221c;
+    border-radius: 0;
+    background: #fffdf9;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+}
+
+.tree-node:hover,
+.tree-node:focus-visible {
+    outline: 3px solid #c9774e;
+    outline-offset: 2px;
+}
+
+.stage-view[hidden] {
+    display: none;
+}
+
+.stage-view h1 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 3vw, 34px);
+}
+
+.stage-view p {
+    color: #725943;
+}
+
+.tree-branches {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 28px auto 10px;
+}
+
+.tree-options {
+    display: flex;
+    justify-content: center;
+    gap: clamp(12px, 4vw, 42px);
+}
+
+.tree-node {
+    display: flex;
+    width: 76px;
+    height: 76px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: 3px solid #302820;
+    border-radius: 12px;
+    background: #fffaf3;
+    color: #a64e32;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.tree-node small {
+    color: #493b30;
+    font-size: 9px;
+}
+
+.tree-node-start {
+    background: #f2dfd2;
+}
+
+.tree-node.locked {
+    border-color: #c7bdb2;
+    color: #a89d92;
+    cursor: default;
+}
+
+.tree-link {
+    width: 3px;
+    height: 24px;
+    background: #887363;
+}
+
+.tree-hint {
+    font-size: 12px;
+}
+
+.space-scene {
+    position: relative;
+    width: min(360px, 65vw);
+    aspect-ratio: 1;
+    margin: 18px auto;
+    overflow: hidden;
+    border: 2px solid #302820;
+    border-radius: 50%;
+    background: #22212b;
+}
+
+.planet {
+    position: absolute;
+    width: 68%;
+    aspect-ratio: 1;
+    top: 20%;
+    left: 14%;
+    border: 3px solid #512b21;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 28%, #e6a16c 0 9%, transparent 10%), radial-gradient(ellipse at 70% 58%, #8f4936 0 12%, transparent 13%), radial-gradient(ellipse at 35% 74%, #b85e40 0 11%, transparent 12%), #c87850;
+    box-shadow: inset -22px -8px 25px #512b2170;
+}
+
+.planet-moon {
+    position: absolute;
+    right: 12%;
+    top: 22%;
+    width: 11%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #d7c6ae;
+}
+
+.planet-star {
+    position: absolute;
+    color: #fff2ce;
+    font-size: 22px;
+}
+
+.star-one { top: 20%; left: 20%; }
+.star-two { right: 22%; bottom: 23%; }
+
+.highlight-card {
+    outline: 3px solid #c9774e;
+    transition: outline-color .3s ease;
+}
+
+.settings-dialog {
+    width: min(380px, calc(100% - 32px));
+    border: 2px solid #302820;
+    background: #fffdf9;
+    color: #29221c;
+}
+
+.settings-dialog::backdrop {
+    background: #211b17a8;
+}
+
+.settings-dialog h2 { margin-top: 8px; }
+.settings-dialog label { display: flex; align-items: center; gap: 8px; }
+.dialog-close {
+    float: right;
+    border: 0;
+    background: transparent;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+}
+
+@media (max-width: 900px) {
+    .game-container { width: calc(100% - 20px); margin: 10px auto; }
+    .main-content { grid-template-columns: minmax(0, 1fr) minmax(330px, 42%); gap: 10px; height: calc(100vh - 125px); }
+    .shop { padding: 18px 14px; }
+    .shop-card { gap: 8px; padding: 10px; }
+    .shop-card img, .card-image-placeholder { width: 46px; height: 46px; }
+}
+
+@media (max-height: 650px) and (min-width: 651px) {
+    .header { min-height: 64px; padding: 4px 8px 8px; }
+    .profile-button { width: 44px; height: 44px; }
+    .money-resource { min-height: 48px; }
+    .main-content { height: calc(100dvh - 80px); }
+    .shop { padding-top: 12px; padding-bottom: 12px; }
+    .shop-tab { height: 38px; }
+    .shop-card { min-height: 90px; }
+}
+
+@media (max-width: 650px) {
+    html, body { height: auto; min-height: 100%; overflow: auto; }
+    .game-container { height: auto; min-height: 100dvh; overflow: visible; }
+    .header { min-height: 72px; flex-wrap: wrap; padding: 4px 2px 10px; }
+    .profile-button { width: 44px; height: 44px; }
+    .money-resource { min-width: 175px; }
+    .colony-label { display: none; }
+    .main-content { grid-template-columns: 1fr; height: auto; max-height: none; min-height: 0; }
+    .game-area { min-height: 44vh; }
+    .shop { height: 68vh; min-height: 460px; }
+    .shop-card {
+        min-height: 100px;
+        grid-template-columns: 48px minmax(0, 1fr) 88px;
+        column-gap: 8px;
+        padding: 8px;
+    }
+    .shop-card img, .shop-card .card-image-placeholder { width: 48px; height: 48px; }
+    .shop-card .buy-button { min-height: 48px; }
+    .shop-card.has-count .buy-button,
+    .shop-card:not(.has-count) .buy-button { min-height: 58px; }
+    .scene-caption { top: 12px; left: 12px; font-size: 12px; }
+    .upgrade-tree-view { padding: 12px 8px; }
+    .tree-node { width: 32px; height: 32px; border-width: 2px; }
+}
+
+/* Рисованные узлы и изображение для экрана мегапроектов. */
+.tree-canvas .tree-node {
+    width: 50px;
+    height: 52px;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-image: url("../assets/assetUIUpdate/ResearchButton.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    color: #000;
+    outline-color: #000;
+}
+
+.tree-canvas .opening-node {
+    width: 142px;
+    height: 51px;
+    background-image: url("../assets/assetUIUpdate/DiscoveryButton.png");
+    color: #000;
+}
+
+.tree-node:hover,
+.tree-node:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+}
+
+.tree-connections path {
+    stroke: #000;
+}
+
+.tree-scroll {
+    scrollbar-color: #111 #f3eadf;
+}
+
+.tree-scroll::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+}
+
+.tree-scroll::-webkit-scrollbar-track,
+.tree-scroll::-webkit-scrollbar-corner {
+    background: #f3eadf;
+}
+
+.tree-scroll::-webkit-scrollbar-thumb,
+.tree-scroll::-webkit-scrollbar-button {
+    background: #111;
+    border: 3px solid #f3eadf;
+}
+
+.mars-illustration {
+    display: block;
+    width: min(440px, 72%);
+    max-height: 62%;
+    object-fit: contain;
+    margin: 14px auto;
+}
+
+@media (max-width: 650px) {
+    .tree-canvas .tree-node {
+        width: 42px;
+        height: 44px;
+        border-width: 0;
+    }
+
+    .tree-canvas .opening-node {
+        width: 120px;
+        height: 43px;
+    }
+
+    .mars-illustration {
+        width: min(320px, 78%);
+    }
+}
+
+

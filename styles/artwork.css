@@ -1,0 +1,241 @@
+/* UI artwork supplied in assets/assetUIUpdate */
+body {
+    background: #f7f6f2 url("../assets/assetUIUpdate/Background.png") center / cover fixed;
+}
+
+.profile-button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 0;
+}
+
+.profile-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+.resources { gap: 8px; }
+.money-resource,
+.extra-resource {
+    border: 0;
+    background-size: 100% 100%;
+}
+
+.money-resource {
+    padding: 8px 14px 8px 58px;
+    background-image: url("../assets/assetUIUpdate/UEBaksy.png") !important;
+}
+
+.money-resource img,
+.extra-resource .resource-icon {
+    display: none;
+}
+
+.extra-resource {
+    min-width: 138px;
+    padding: 7px 8px 7px 62px;
+}
+
+#waterResource {
+    background-image: url("../assets/assetUIUpdate/Water.png") !important;
+}
+
+#oxygenResource {
+    background-image: url("../assets/assetUIUpdate/Oxygen.png") !important;
+}
+
+.extra-resource .resource-icon {
+    width: 42px;
+    height: 34px;
+    min-width: 0;
+    object-fit: contain;
+}
+
+.colony-label {
+    width: 180px;
+    flex-shrink: 0;
+}
+
+.colony-label img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.game-area {
+    border: 0;
+    background: transparent url("../assets/assetUIUpdate/MainBackgroung.png") center / 100% 100% no-repeat;
+}
+
+.shop {
+    border: 0;
+    background: transparent url("../assets/assetUIUpdate/AsideBackground.png") center / 100% 100% no-repeat;
+}
+
+.shop-tab {
+    min-width: 0;
+    padding: 0;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.shop-tab img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+.shop-tab.active {
+    filter: drop-shadow(0 2px 0 #29221c);
+}
+
+.header {
+    border-bottom: 0;
+}
+
+.shop-card {
+    border: 0;
+    background: transparent url("../assets/assetUIUpdate/ProductFrame.png") center / 100% 100% no-repeat !important;
+    box-shadow: none;
+    padding: 14px 18px;
+}
+
+.buy-button {
+    border: 0;
+    background: transparent url("../assets/assetUIUpdate/BuyButton.png") center / 100% 100% no-repeat !important;
+    color: #29221c;
+}
+
+.buy-button:disabled {
+    background: transparent url("../assets/assetUIUpdate/BuyButton.png") center / 100% 100% no-repeat !important;
+    color: #8d8378;
+    opacity: .55;
+}
+
+.shop-card .buy-button:disabled {
+    border: 0;
+    background: transparent url("../assets/assetUIUpdate/BuyButton.png") center / 100% 100% no-repeat !important;
+    color: #8d8378;
+    opacity: .55;
+}
+
+.shop-card .buy-button:hover,
+.shop-card .buy-button:active {
+    transform: none;
+}
+
+/* Финальные размеры узлов поверх ранних стилей временного дерева. */
+.tree-canvas .tree-node {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 2px;
+    border-radius: 0;
+    background: #f7e9fa;
+    border-color: #9c4aaf;
+    color: #4e2c57;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.tree-canvas .opening-node {
+    width: 120px;
+    height: 40px;
+    background: #e9f4fc;
+    border-color: #1681c4;
+    color: #154a68;
+    font-size: 10px;
+    letter-spacing: .02em;
+}
+
+.tree-connections path {
+    stroke-width: 1.4;
+}
+
+.shop-card[hidden] {
+    display: none !important;
+}
+
+.shop-panel h2 {
+    margin: 10px 0 4px;
+    line-height: 1.2;
+}
+
+.shop-panel .panel-intro {
+    margin: 0 0 12px;
+    line-height: 1.35;
+}
+
+@media (max-width: 650px) {
+    .tree-canvas { width: 900px; margin-left: 0; margin-right: 0; }
+    .tree-canvas .tree-node {
+        width: 32px;
+        height: 32px;
+        border-width: 2px;
+        font-size: 10px;
+    }
+    .tree-canvas .opening-node {
+        width: 96px;
+        height: 34px;
+        font-size: 8px;
+    }
+}
+
+/* Последние размеры и цвета кнопок дерева перекрывают временные стили выше. */
+.tree-canvas .tree-node {
+    width: 50px;
+    height: 52px;
+    border: 0;
+    background: transparent url("../assets/assetUIUpdate/ResearchButton.png") center / 100% 100% no-repeat;
+    color: #000;
+    outline-color: #000;
+}
+
+.tree-canvas .opening-node {
+    width: 142px;
+    height: 51px;
+    background-image: url("../assets/assetUIUpdate/DiscoveryButton.png");
+    color: #000;
+}
+
+.tree-scroll {
+    scrollbar-color: #111 #f3eadf;
+}
+
+.tree-scroll::-webkit-scrollbar-thumb,
+.tree-scroll::-webkit-scrollbar-button {
+    background: #111;
+    border-color: #f3eadf;
+}
+
+.tree-connections path {
+    stroke: #000;
+}
+
+.tree-node:hover,
+.tree-node:focus-visible {
+    outline-color: #000;
+}
+
+@media (max-width: 650px) {
+    .tree-canvas .tree-node {
+        width: 42px;
+        height: 44px;
+    }
+
+    .tree-canvas .opening-node {
+        width: 120px;
+        height: 43px;
+    }
+}
+

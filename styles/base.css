@@ -1,0 +1,764 @@
+
+/* ==============================
+   ОСНОВНЫЕ НАСТРОЙКИ
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f5f5f5;
+    font-family: Arial, sans-serif;
+    color: #29221c;
+}
+
+.game-container {
+    width: calc(100% - 40px);
+    min-height: calc(100vh - 40px);
+    margin: 20px auto;
+    padding: 10px;
+}
+
+
+/* ==============================
+   ВЕРХНЯЯ ПАНЕЛЬ
+============================== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.resources {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.resource {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Баланс moneyUE */
+
+.money-resource {
+    background-image: url("../assets/assetUI/money_frame.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+
+    min-width: 150px;
+    min-height: 50px;
+    padding: 8px 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.money-resource img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.income-resource {
+    padding: 10px;
+}
+
+
+/* ==============================
+   ОСНОВНАЯ ОБЛАСТЬ ИГРЫ
+============================== */
+
+.main-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 520px;
+    gap: 25px;
+    height: 700px;
+    min-height: 700px;
+}
+
+/* Область с главной улиткой */
+
+.game-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+}
+
+
+.snail-button {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+
+    position: relative;
+}
+
+.snail-button img {
+    width: 350px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+
+    transition: transform 0.2s ease;
+}
+
+/* Наведение мыши */
+.snail-button:hover img {
+    transform: scale(1.06);
+}
+
+/* Нажатие мышью */
+.snail-button:active img {
+    transform: scale(0.94);
+}
+
+/* Анимация прыжка при клике */
+.snail-button.clicked img {
+    animation: snailJump 0.4s ease;
+}
+
+@keyframes snailJump {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+
+    35% {
+        transform: translateY(-25px) scale(1.04);
+    }
+
+    65% {
+        transform: translateY(0) scale(0.94, 1.04);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+
+/* ==============================
+   МАГАЗИН
+============================== */
+
+.shop {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;      
+
+    background-image: url("../assets/assetUI/shop-frame.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+
+    padding: 35px 25px;
+}
+
+.shop h2 {
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+
+/* ==============================
+   ВКЛАДКИ МАГАЗИНА
+============================== */
+
+.shop-navigation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.shop-tab {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    padding: 5px 8px;
+
+    border: none;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+
+    font-family: inherit;
+    font-size: 14px;
+    color: #29221c;
+
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+/* Отдельная рамка каждой вкладки */
+
+.shop-tab:nth-child(1) {
+    background-image: url("../assets/assetUI/tab-frame1.png");
+}
+
+.shop-tab:nth-child(2) {
+    background-image: url("../assets/assetUI/tab-frame2.png");
+}
+
+.shop-tab:nth-child(3) {
+    background-image: url("../assets/assetUI/tab-frame3.png");
+}
+
+.shop-tab:hover {
+    transform: scale(1.03);
+}
+
+.shop-tab.active {
+    font-weight: bold;
+}
+
+
+/* ==============================
+   СОДЕРЖИМОЕ МАГАЗИНА
+============================== */
+
+.shop-content {
+    flex: 1;
+    min-height: 0;
+}
+
+.shop-panel {
+    display: none;
+}
+
+.shop-panel.active {
+    display: block;
+}
+
+.shop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    max-height: 530px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+
+/* ==============================
+   КАРТОЧКИ ТОВАРОВ
+============================== */
+
+
+.shop-card {
+    min-height: 125px;
+    padding: 15px 18px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+/* Разнообразие рамок карточек улиток */
+
+#snailsList .shop-card:nth-child(1) {
+    background-image: url("../assets/assetUI/card-frame1.png");
+}
+
+#snailsList .shop-card:nth-child(2) {
+    background-image: url("../assets/assetUI/card-frame2.png");
+}
+
+#snailsList .shop-card:nth-child(3) {
+    background-image: url("../assets/assetUI/card-frame3.png");
+}
+
+#snailsList .shop-card:nth-child(4) {
+    background-image: url("../assets/assetUI/card-frame4.png");
+}
+
+#snailsList .shop-card:nth-child(5) {
+    background-image: url("../assets/assetUI/card-frame5.png");
+}
+
+#snailsList .shop-card:nth-child(6) {
+    background-image: url("../assets/assetUI/card-frame6.png");
+}
+
+#snailsList .shop-card:nth-child(7) {
+    background-image: url("../assets/assetUI/card-frame7.png");
+}
+
+#snailsList .shop-card:nth-child(8) {
+    background-image: url("../assets/assetUI/card-frame8.png");
+}
+
+#snailsList .shop-card:nth-child(9) {
+    background-image: url("../assets/assetUI/card-frame1.png");
+}
+
+#snailsList .shop-card:nth-child(10) {
+    background-image: url("../assets/assetUI/card-frame2.png");
+}
+
+
+.shop-card img,
+.card-image-placeholder {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.shop-card.has-count > img,
+.shop-card.has-count > .card-image-placeholder {
+    grid-row: 1;
+}
+
+.card-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.card-info h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.card-info p {
+    margin: 0 0 8px;
+    font-size: 12px;
+}
+
+.card-price {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.buy-button {
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+
+/* ==============================
+   АДАПТАЦИЯ ПОД РАЗНЫЕ ЭКРАНЫ
+============================== */
+
+@media (max-width: 900px) {
+    .main-content {
+        grid-template-columns: minmax(0, 1fr) 420px;
+    }
+}
+
+@media (max-width: 700px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+
+    .shop {
+        min-height: 600px;
+    }
+
+    .header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .resources {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+}
+
+.upgrade-card:nth-child(1) {
+    background-image: url("../assets/assetUI/card-frame2.png");
+}
+
+.upgrade-card:nth-child(2) {
+    background-image: url("../assets/assetUI/card-frame4.png");
+}
+
+.upgrade-card:nth-child(3) {
+    background-image: url("../assets/assetUI/card-frame6.png");
+}
+
+
+.upgrade-card:nth-child(4) {
+    background-image: url("../assets/assetUI/card-frame3.png");
+}
+
+.upgrade-card:nth-child(5) {
+    background-image: url("../assets/assetUI/card-frame5.png");
+}
+
+.upgrade-card:nth-child(6) {
+    background-image: url("../assets/assetUI/card-frame7.png");
+}
+
+.upgrade-card:nth-child(7) {
+    background-image: url("../assets/assetUI/card-frame8.png");
+}
+
+.upgrade-card:nth-child(8) {
+    background-image: url("../assets/assetUI/card-frame1.png");
+}
+
+.upgrade-card:nth-child(9) {
+    background-image: url("../assets/assetUI/card-frame3.png");
+}
+
+.upgrade-card:nth-child(10) {
+    background-image: url("../assets/assetUI/card-frame5.png");
+}
+
+
+
+/* Разные рамки карточек построек */
+
+#buildingsList .shop-card:nth-child(1) {
+    background-image: url("../assets/assetUI/card-frame1.png");
+}
+
+#buildingsList .shop-card:nth-child(2) {
+    background-image: url("../assets/assetUI/card-frame2.png");
+}
+
+#buildingsList .shop-card:nth-child(3) {
+    background-image: url("../assets/assetUI/card-frame3.png");
+}
+
+#buildingsList .shop-card:nth-child(4) {
+    background-image: url("../assets/assetUI/card-frame4.png");
+}
+
+#buildingsList .shop-card:nth-child(5) {
+    background-image: url("../assets/assetUI/card-frame5.png");
+}
+
+#buildingsList .shop-card:nth-child(6) {
+    background-image: url("../assets/assetUI/card-frame6.png");
+}
+
+#buildingsList .shop-card:nth-child(7) {
+    background-image: url("../assets/assetUI/card-frame7.png");
+}
+
+#buildingsList .shop-card:nth-child(8) {
+    background-image: url("../assets/assetUI/card-frame8.png");
+}
+
+#buildingsList .shop-card:nth-child(9) {
+    background-image: url("../assets/assetUI/card-frame1.png");
+}
+
+#buildingsList .shop-card:nth-child(10) {
+    background-image: url("../assets/assetUI/card-frame2.png");
+}
+
+
+/* Контейнер для эффектов вокруг главной улитки */
+.game-area {
+    position: relative;
+}
+
+/* Сам визуальный эффект */
+.snail-effect {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 5;
+
+    animation: effectJump 1s ease-out forwards;
+}
+
+@keyframes effectJump {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.5) rotate(-10deg);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translateY(-10px) scale(1.15) rotate(10deg);
+    }
+
+    55% {
+        opacity: 1;
+        transform: translateY(-45px) scale(1) rotate(-8deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-85px) scale(0.8) rotate(12deg);
+    }
+}
+
+.snail-button {
+    position: relative;
+    overflow: visible;
+}
+
+.snail-effect {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 5;
+    animation: effectJump 1s ease-out forwards;
+}
+
+/* Размер и положение эффектов поверх улитки */
+.snail-button img.snail-effect {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 5;
+    animation: effectJump 1s ease-out forwards;
+}
+
+
+
+/* Общий вид кнопок покупки */
+.buy-button {
+    position: relative;
+    overflow: visible;
+
+    border: none;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+
+    width: 85px;
+    height: 38px;
+
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+/* Чередуем три нарисованные рамки */
+.shop-card:nth-child(3n + 1) .buy-button {
+    background-image: url("../assets/assetUI/buy1.png");
+}
+
+.shop-card:nth-child(3n + 2) .buy-button {
+    background-image: url("../assets/assetUI/buy2.png");
+}
+
+.shop-card:nth-child(3n) .buy-button {
+    background-image: url("../assets/assetUI/buy3.png");
+}
+
+/* Реакция на наведение */
+.buy-button:hover {
+    transform: scale(1.08);
+}
+
+/* Реакция на нажатие */
+.buy-button:active {
+    transform: scale(0.94);
+}
+
+/* Эффект при клике на покупку */
+.buy-effect {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 10;
+
+    animation: buyEffectJump 0.8s ease-out forwards;
+}
+
+@keyframes buyEffectJump {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.5);
+    }
+
+    25% {
+        opacity: 1;
+        transform: translateY(-5px) scale(1.1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-45px) scale(0.8);
+    }
+}
+
+/* Эффекты покупки */
+.buy-button img.buy-effect {
+    position: absolute;
+
+    width: 24px !important;
+    height: 24px !important;
+
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 10;
+
+    animation: buyEffectJump 0.8s ease-out forwards;
+}
+
+@keyframes buyEffectJump {
+    0% {
+        opacity: 0;
+        transform: translateY(5px) scale(0.5);
+    }
+
+    25% {
+        opacity: 1;
+        transform: translateY(-5px) scale(1.1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-25px) scale(0.8);
+    }
+}
+
+/* Блок покупки и количества улиток */
+.buy-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-shrink: 0;
+    min-width: 85px;
+}
+
+/* Количество купленных улиток */
+.snail-count {
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Немного опускаем кнопку */
+#snailsList .buy-button {
+    margin-top: 2px;
+}
+
+
+.card-income {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Неактивная кнопка покупки */
+.buy-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Всплывающая сила клика */
+.click-income-effect {
+    position: absolute;
+    z-index: 10;
+
+    font-size: 24px;
+    font-weight: bold;
+    color: #222;
+
+    pointer-events: none;
+    animation: incomeFloat 0.8s ease-out forwards;
+}
+
+@keyframes incomeFloat {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(0.8) rotate(-8deg);
+    }
+
+    30% {
+        transform: translateY(-15px) scale(1.2) rotate(5deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-65px) scale(1) rotate(-5deg);
+    }
+}
+
+
+/* Информация об улучшении */
+.upgrade-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 7px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#clickUpgradeLevel {
+    color: #555;
+}
+
+#clickUpgradeCurrent {
+    color: #39834a;
+}
+
+#clickUpgradeNext {
+    color: #777;
+}
+#clickUpgradeLevel {
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Стили информации об улучшении быстрых улиток */
+#fastSnailsCurrent {
+    color: #278b45;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#fastSnailsNext {
+    color: #888;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#fastSnailsLevel {
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
