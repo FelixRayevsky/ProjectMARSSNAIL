@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mars-snails-project.onrender.com/sitemap.xml
