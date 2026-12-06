@@ -4,3 +4,5 @@
 backUP
 .DS_Store
 Thumbs.db
+deploy/certs/
+
